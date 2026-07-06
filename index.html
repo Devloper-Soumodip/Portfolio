@@ -1,0 +1,714 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07070d" />
+
+    <!-- SEO Meta -->
+    <title>Soumodip Dey </title>
+    <meta name="description" content="Soumodip Dey" />
+    <meta name="keywords" content="Soumodip Dey" />
+    <meta name="author" content="Soumodip Dey" />
+    <meta name="robots" content="index, follow" />
+
+    <!-- Open Graph -->
+    <meta property="og:title" content="Soumodip Dey — Frontend Developer & Designer" />
+    <meta property="og:description" content="Premium portfolio of Soumodip Dey — building modern websites, desktop apps, and creative designs." />
+    <meta property="og:type" content="website" />
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="style.css">
+
+    <!-- Favicon (inline SVG) -->
+    <link rel="icon" type="image/png" href="assets/Soumodip Dey.png">
+</head>
+<body>
+
+    <!-- ===== Loading Screen ===== -->
+    <div class="loader" id="loader" aria-hidden="true">
+        <div class="loader__inner">
+            <div class="loader__logo">
+                <img src="assets/Soumodip Dey.png" alt="Soumodip Dey Logo" class="logo-img">
+            </div>
+            <div class="loader__bar"><div class="loader__progress" id="loaderProgress"></div></div>
+            <p class="loader__text">Loading Experience</p>
+        </div>
+    </div>
+
+    <!-- ===== Custom Cursor ===== -->
+    <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+    <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+
+    <!-- ===== Scroll Progress Bar ===== -->
+    <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+    <!-- ===== Animated Background ===== -->
+    <div class="bg-canvas" aria-hidden="true">
+        <div class="blob blob--1"></div>
+        <div class="blob blob--2"></div>
+        <div class="blob blob--3"></div>
+        <div class="grid-overlay"></div>
+        <canvas id="particleCanvas"></canvas>
+        <div class="mouse-glow" id="mouseGlow"></div>
+    </div>
+
+    <!-- ===== Navigation ===== -->
+    <header class="nav" id="nav">
+        <div class="nav__container">
+            <a href="#hero" class="nav__logo magnetic" data-text="SD">
+                <div class="nav__logo-mark">
+                    <img src="assets/Soumodip Dey.png" alt="Soumodip Dey Logo" class="logo-img">
+                </div>
+                <span class="nav__logo-text">Soumodip Dey</span>
+            </a>
+
+            <nav class="nav__menu" id="navMenu" aria-label="Primary navigation">
+                <a href="#hero" class="nav__link active">Home</a>
+                <a href="#about" class="nav__link">About</a>
+                <a href="#skills" class="nav__link">Skills</a>
+                <a href="#projects" class="nav__link">Projects</a>
+                <a href="#certificates" class="nav__link">Certificates</a>
+                <a href="#services" class="nav__link">Services</a>
+                <a href="#education" class="nav__link">Education</a>
+                <a href="#contact" class="nav__link">Contact</a>
+                <a href="#contact" class="nav__cta btn btn--primary magnetic">Hire Me</a>
+            </nav>
+
+            <button class="nav__toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ===== Hero Section ===== -->
+        <section class="hero" id="hero">
+            <div class="hero__container">
+                <div class="hero__content">
+                    <p class="hero__eyebrow reveal" data-reveal="fade-down">
+                        <span class="status-dot"></span> Available for opportunities
+                    </p>
+                    <p class="hero__hello reveal" data-reveal="fade-up">Hello, I'm</p>
+                    <h1 class="hero__name reveal" data-reveal="fade-up" data-delay="100">
+                        <span class="gradient-text">Soumodip Dey</span>
+                    </h1>
+                    <h2 class="hero__role reveal" data-reveal="fade-up" data-delay="200">
+                        <span class="hero__role-prefix">I'm a </span>
+                        <span class="hero__typed gradient-text" id="typedText"></span>
+                        <span class="hero__cursor">|</span>
+                    </h2>
+                    <p class="hero__desc reveal" data-reveal="fade-up" data-delay="300">
+                        An enthusiastic learner and developer of HTML, CSS and Python languages. 
+                        Continuously enhancing my skills by building practical and effective projects 
+                        and currently associated with Dhaniakhali Youth Computer Training Centre.
+                    </p>
+                    <div class="hero__cta reveal" data-reveal="fade-up" data-delay="400">
+                        <a href="assets/SOUMODIP CV.png" class="btn btn--primary magnetic ripple" download>
+                            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/></svg>
+                            Download Resume
+                        </a>
+                        <a href="#projects" class="btn btn--ghost magnetic ripple">View Projects</a>
+                        <a href="#contact" class="btn btn--ghost magnetic ripple">Hire Me</a>
+                        <a href="#contact" class="btn btn--ghost magnetic ripple">Contact Me</a>
+                    </div>
+
+                    <div class="hero__socials reveal" data-reveal="fade-up" data-delay="500">
+                        <a href="mailto:soumodipdey08@gmail.com" class="social-icon magnetic" aria-label="Email">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
+                        </a>
+                        <a href="https://github.com/Devloper-Soumodip" target="_blank" rel="noopener" class="social-icon magnetic" aria-label="GitHub">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.07.78 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                        </a>
+                        <a href="https://linkedin.com/" target="_blank" rel="noopener" class="social-icon magnetic" aria-label="LinkedIn">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+                        </a>
+                        <a href="https://www.instagram.com/soumodip_ofc_/" target="_blank" rel="noopener" class="social-icon magnetic" aria-label="Instagram">
+                            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="hero__visual reveal" data-reveal="scale-in" data-delay="300">
+                    <div class="hero__avatar">
+                        <div class="hero__avatar-ring"></div>
+                        <div class="hero__avatar-glow"></div>
+                        <div class="hero__avatar-img">
+                            <img src="assets/Soumodip Dey.png" alt="Soumodip Dey Logo" class="hero-logo">
+                        </div>
+                        <div class="hero__badge hero__badge--1">CYBERSECURITY</div>
+                        <div class="hero__badge hero__badge--2">PYTHON</div>
+                        <div class="hero__badge hero__badge--3">ADVANCED EXCEL</div>
+                    </div>
+                </div>
+            </div>
+
+            <a href="#about" class="scroll-indicator" aria-label="Scroll down">
+                <span class="scroll-indicator__text">Scroll</span>
+                <span class="scroll-indicator__line"></span>
+            </a>
+        </section>
+
+        <!-- ===== About Section ===== -->
+        <section class="section about" id="about">
+            <div class="container">
+                <div class="section__head reveal" data-reveal="fade-up">
+                    <span class="section__tag">01 — About</span>
+                    <h2 class="section__title">Who <span class="gradient-text">I Am</span></h2>
+                    <p class="section__subtitle">A brief introduction to my journey and passion</p>
+                </div>
+
+                <div class="about__grid">
+                    <div class="about__card glass reveal" data-reveal="slide-right">
+                        <div class="about__card-icon">
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+                        </div>
+                        <h3>Developer</h3>
+                        <p>I build modern, responsive websites and desktop applications using HTML, CSS, JavaScript, and Java. 
+                            I love translating ideas into functional, elegant digital products.</p>
+                    </div>
+
+                    <div class="about__card glass reveal" data-reveal="slide-up">
+                        <div class="about__card-icon">
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        </div>
+                        <h3>Debugger</h3>
+                        <p>As an expert debugger, I ensure your web applications run perfectly. 
+                            I review console logs to find the exact line causing issues. 
+                            I test fixes right inside the browser to see results instantly.</p>
+                    </div>
+
+                    <div class="about__card glass reveal" data-reveal="slide-left">
+                        <div class="about__card-icon">
+                            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                        </div>
+                        <h3>Lifelong Learner</h3>
+                        <p>As a Computer Teacher Trainer, I'm continuously expanding my skills across programming, design, and hardware — 
+                            always building, always improving, always curious.</p>
+                    </div>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats reveal" data-reveal="fade-up">
+                    <div class="stat glass">
+                        <span class="stat__num" data-count="10" data-suffix="+">0</span>
+                        <span class="stat__label">Projects Completed</span>
+                    </div>
+                    <div class="stat glass">
+                        <span class="stat__num" data-count="3" data-suffix="">0</span>
+                        <span class="stat__label">Certificates</span>
+                    </div>
+                    <div class="stat glass">
+                        <span class="stat__num" data-count="12" data-suffix="+">0</span>
+                        <span class="stat__label">Technologies</span>
+                    </div>
+                    <div class="stat glass">
+                        <span class="stat__text">Growing Every Day</span>
+                        <span class="stat__label">Learning Journey</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Skills Section ===== -->
+        <section class="section skills" id="skills">
+            <div class="container">
+                <div class="section__head reveal" data-reveal="fade-up">
+                    <span class="section__tag">02 — Skills</span>
+                    <h2 class="section__title">My <span class="gradient-text">Toolkit</span></h2>
+                    <p class="section__subtitle">Technologies and tools I use to bring ideas to life</p>
+                </div>
+
+                <div class="skills__groups">
+                    <!-- Programming Languages -->
+                    <div class="skill-group reveal" data-reveal="fade-up">
+                        <h3 class="skill-group__title"><span class="skill-group__dot"></span>Programming Languages</h3>
+                        <div class="skill-group__grid">
+                            <div class="skill-card glass" data-color="#e34f26"><div class="skill-card__icon">H5</div><span>HTML5</span></div>
+                            <div class="skill-card glass" data-color="#1572b6"><div class="skill-card__icon">C3</div><span>CSS3</span></div>
+                            <div class="skill-card glass" data-color="#f7df1e"><div class="skill-card__icon">JS</div><span>JavaScript</span></div>
+                            <div class="skill-card glass" data-color="#f89820"><div class="skill-card__icon">Ja</div><span>Java</span></div>
+                            <div class="skill-card glass" data-color="#3776ab"><div class="skill-card__icon">Py</div><span>Python</span></div>
+                            <div class="skill-card glass" data-color="#a8b9fc"><div class="skill-card__icon">C</div><span>C</span></div>
+                            <div class="skill-card glass" data-color="#00599c"><div class="skill-card__icon">C++</div><span>C++</span></div>
+                            <div class="skill-card glass" data-color="#e38c00"><div class="skill-card__icon">SQL</div><span>SQL</span></div>
+                            <div class="skill-card glass" data-color="#00758f"><div class="skill-card__icon">My</div><span>MySQL</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Frontend -->
+                    <div class="skill-group reveal" data-reveal="fade-up">
+                        <h3 class="skill-group__title"><span class="skill-group__dot"></span>Frontend</h3>
+                        <div class="skill-group__grid">
+                            <div class="skill-card glass" data-color="#e34f26"><div class="skill-card__icon">H</div><span>HTML</span></div>
+                            <div class="skill-card glass" data-color="#1572b6"><div class="skill-card__icon">C</div><span>CSS</span></div>
+                            <div class="skill-card glass" data-color="#38bdf8"><div class="skill-card__icon">Tw</div><span>Tailwind CSS</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Accounting & Taxation -->
+                    <div class="skill-group reveal" data-reveal="fade-up">
+                        <h3 class="skill-group__title"><span class="skill-group__dot"></span>Accounting &amp; Taxation</h3>
+                        <div class="skill-group__grid">
+                            <div class="skill-card glass" data-color="#31a8ff"><div class="skill-card__icon">Tally</div><span>Tally Prime + GST</span></div>
+                        </div>
+                    </div>
+
+                    <!-- Other Skills -->
+                    <div class="skill-group reveal" data-reveal="fade-up">
+                        <h3 class="skill-group__title"><span class="skill-group__dot"></span>Other Skills</h3>
+                        <div class="skill-group__grid">
+                            <div class="skill-card glass" data-color="#94a3b8"><div class="skill-card__icon">Cs</div><span>Cybersecurity</span></div>
+                            <div class="skill-card glass" data-color="#22c55e"><div class="skill-card__icon">MOS</div><span>Mobile Operating System</span></div>
+                            <div class="skill-card glass" data-color="#d83b01"><div class="skill-card__icon">MS</div><span>Microsoft Office</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Projects Section ===== -->
+        <section class="section projects" id="projects">
+            <div class="container">
+                <div class="section__head reveal" data-reveal="fade-up">
+                    <span class="section__tag">03 — Projects</span>
+                    <h2 class="section__title">Featured <span class="gradient-text">Work</span></h2>
+                    <p class="section__subtitle">A selection of projects I've designed and built</p>
+                </div>
+
+                <div class="projects__grid">
+                    <!-- Project 1 -->
+                    <article class="project-card glass reveal" data-reveal="slide-up" data-project="1">
+                        <div class="project-card__thumb" data-gradient="linear-gradient(135deg, #6366f1, #a855f7, #ec4899)">
+                            <div class="project-card__thumb-inner">
+                                <span>Portfolio</span>
+                            </div>
+                            <div class="project-card__overlay">
+                                <button class="project-card__view magnetic" data-modal="1">View Details</button>
+                            </div>
+                        </div>
+                        <div class="project-card__body">
+                            <span class="project-card__num">01</span>
+                            <h3 class="project-card__title">Personal Portfolio Website</h3>
+                            <p class="project-card__desc">A modern responsive portfolio website built with HTML, CSS, and JavaScript featuring smooth animations and premium UI.</p>
+                            <div class="project-card__tags">
+                                <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+                            </div>
+                            <div class="project-card__actions">
+                                <a href="https://github.com/Devloper-Soumodip" target="_blank" rel="noopener" class="btn btn--sm btn--ghost magnetic ripple">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.07.78 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                                    GitHub
+                                </a>
+                                <a href="#" class="btn btn--sm btn--primary magnetic ripple">Live Demo</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 2 -->
+                    <article class="project-card glass reveal" data-reveal="slide-up" data-delay="150" data-project="2">
+                        <div class="project-card__thumb" data-gradient="linear-gradient(135deg, #f89820, #f59e0b, #ef4444)">
+                            <div class="project-card__thumb-inner">
+                                <span>Photography</span>
+                            </div>
+                            <div class="project-card__overlay">
+                                <button class="project-card__view magnetic" data-modal="2">View Details</button>
+                            </div>
+                        </div>
+                        <div class="project-card__body">
+                            <span class="project-card__num">02</span>
+                            <h3 class="project-card__title">Photography Website</h3>
+                            <p class="project-card__desc">A Java desktop application integrated with HTML and CSS to showcase my capturing.</p>
+                            <div class="project-card__tags">
+                                <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+                            </div>
+                            <div class="project-card__actions">
+                                <a href="https://github.com/Devloper-Soumodip" target="_blank" rel="noopener" class="btn btn--sm btn--ghost magnetic ripple">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.07.78 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                                    GitHub
+                                </a>
+                                <a href="assets/Photography web.html" class="btn btn--sm btn--primary magnetic ripple">Live Demo</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <!-- Project 3 -->
+                    <article class="project-card glass reveal" data-reveal="slide-up" data-delay="300" data-project="3">
+                        <div class="project-card__thumb" data-gradient="linear-gradient(135deg, #21759b, #22c55e, #06b6d4)">
+                            <div class="project-card__thumb-inner">
+                                <span>DYCTC</span>
+                            </div>
+                            <div class="project-card__overlay">
+                                <button class="project-card__view magnetic" data-modal="3">View Details</button>
+                            </div>
+                        </div>
+                        <div class="project-card__body">
+                            <span class="project-card__num">03</span>
+                            <h3 class="project-card__title">DYCTC information Website</h3>
+                            <p class="project-card__desc">A professional information website developed using JavaScript to showcase institute details, courses, admission, and contact information.</p>
+                            <div class="project-card__tags">
+                                <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+                            </div>
+                            <div class="project-card__actions">
+                                <a href="https://github.com/Devloper-Soumodip" target="_blank" rel="noopener" class="btn btn--sm btn--ghost magnetic ripple">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.07.78 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                                    GitHub
+                                </a>
+                                <a href="#" class="btn btn--sm btn--primary magnetic ripple">Live Demo</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Certificates Section ===== -->
+        <section class="section certificates" id="certificates">
+            <div class="container">
+                <div class="section__head reveal" data-reveal="fade-up">
+                    <span class="section__tag">04 — Certificates</span>
+                    <h2 class="section__title">My <span class="gradient-text">Achievements</span></h2>
+                    <p class="section__subtitle">Click any certificate to view it in full size</p>
+                </div>
+
+                <div class="certificates__grid">
+                    <!-- Certificate Cards — Replace placeholder content with real certificate images later -->
+                    <div class="cert-card glass reveal" data-reveal="zoom-in" data-index="0">
+                        <div class="cert-card__thumb" data-gradient="linear-gradient(135deg, #6366f1, #a855f7)">
+                            <img src="assets/SOUMODIP_DEY CITA CERTIFICATE.jpeg" alt="Certificate 05" class="cert-img">
+                            <span class="cert-card__label">Certificate 01</span>
+                        </div>
+                        <div class="cert-card__body">
+                            <h3>Achievement Certificate</h3>
+                            <p><a href="assets/SOUMODIP_DEY CITA CERTIFICATE.jpeg">Click to view full size</a></p>
+                        </div>
+                    </div>
+
+                    <div class="cert-card glass reveal" data-reveal="zoom-in" data-delay="100" data-index="1">
+                        <div class="cert-card__thumb" data-gradient="linear-gradient(135deg, #ec4899, #f59e0b)">
+                            <img src="assets/SOUMODIP_DEY CITA RESULT.jpeg" alt="Certificate 05" class="cert-img">
+                            <span class="cert-card__label">Certificate 02</span>
+                        </div>
+                        <div class="cert-card__body">
+                            <h3>Achievement Result</h3>
+                            <p><a href="assets/SOUMODIP_DEY CITA RESULT.jpeg">Click to view full size</a></p>
+                        </div>
+                    </div>
+
+                    <div class="cert-card glass reveal" data-reveal="zoom-in" data-delay="100" data-index="1">
+                        <div class="cert-card__thumb" data-gradient="linear-gradient(135deg, #ec4899, #f59e0b)">
+                            <img src="assets/SOUMODIP_DEY DITA CERTIFICATE.jpeg" alt="Certificate 05" class="cert-img">
+                            <span class="cert-card__label">Certificate 03</span>
+                        </div>
+                        <div class="cert-card__body">
+                            <h3>Achievement Certificate</h3>
+                            <p><a href="assets/SOUMODIP_DEY DITA CERTIFICATE.jpeg">Click to view full size</a></p>
+                        </div>
+                    </div>
+
+                    <div class="cert-card glass reveal" data-reveal="zoom-in" data-delay="100" data-index="1">
+                        <div class="cert-card__thumb" data-gradient="linear-gradient(135deg, #ec4899, #f59e0b)">
+                            <img src="assets/SOUMODIP_DEY DITA RESULT.jpeg" alt="Certificate 05" class="cert-img">
+                            <span class="cert-card__label">Certificate 04</span>
+                        </div>
+                        <div class="cert-card__body">
+                            <h3>Achievement Result</h3>
+                            <p><a href="assets/SOUMODIP_DEY DITA RESULT.jpeg">Click to view full size</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Services Section ===== -->
+        <section class="section services" id="services">
+            <div class="container">
+                <div class="section__head reveal" data-reveal="fade-up">
+                    <span class="section__tag">05 — Services</span>
+                    <h2 class="section__title">What I <span class="gradient-text">Offer</span></h2>
+                    <p class="section__subtitle">Professional services tailored to your needs</p>
+                </div>
+
+                <div class="services__grid">
+                    <div class="service-card glass reveal" data-reveal="slide-up">
+                        <div class="service-card__icon">
+                            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                        </div>
+                        <h3>Frontend Web Development</h3>
+                        <p>Modern, responsive, and performant websites built with HTML, CSS, JavaScript, and contemporary best practices.</p>
+                    </div>
+
+                    <div class="service-card glass reveal" data-reveal="slide-up" data-delay="100">
+                        <div class="service-card__icon">
+                            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg>
+                        </div>
+                        <h3>Java Application Development</h3>
+                        <p>Robust desktop applications in Java with SQL/MySQL integration for business, academic, and enterprise needs.</p>
+                    </div>
+
+                    <div class="service-card glass reveal" data-reveal="slide-up" data-delay="200">
+                        <div class="service-card__icon">
+                            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        </div>
+                        <h3>Custom Database Development</h3>
+                        <p>Build new databases to track clients, sales, and inventory. Fix broken or slow databases. Move old Access data to modern web platforms.</p>
+                    </div>
+
+                    <div class="service-card glass reveal" data-reveal="slide-up" data-delay="300">
+                        <div class="service-card__icon">
+                            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="13.5" cy="6.5" r=".5"/><circle cx="17.5" cy="10.5" r=".5"/><circle cx="8.5" cy="7.5" r=".5"/><circle cx="6.5" cy="12.5" r=".5"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                        </div>
+                        <h3>Managed Security &amp; Operations</h3>
+                        <p>Safe, controlled attacks to find weak spots before criminals do. Phishing simmulations and employee security awareness training.</p>
+                    </div>
+
+                    <div class="service-card glass reveal" data-reveal="slide-up" data-delay="400">
+                        <div class="service-card__icon">
+                            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                        </div>
+                        <h3>Billing Tools Development</h3>
+                        <p>Setting the correct GST tax rate in Tally according to your bussiness type. Send data directly from Tally to the GST portal without any hassle.</p>
+                    </div>
+
+                    <div class="service-card glass reveal" data-reveal="slide-up" data-delay="500">
+                        <div class="service-card__icon">
+                            <svg viewBox="0 0 24 24" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                        </div>
+                        <h3>Hardware &amp; Networking Support</h3>
+                        <p>Computer hardware troubleshooting, network setup, and Microsoft Office assistance for individuals &amp; small businesses.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Education Section ===== -->
+        <section class="section education" id="education">
+            <div class="container">
+                <div class="section__head reveal" data-reveal="fade-up">
+                    <span class="section__tag">06 — Education</span>
+                    <h2 class="section__title">My <span class="gradient-text">Journey</span></h2>
+                    <p class="section__subtitle">Academic and learning milestones</p>
+                </div>
+
+                <div class="timeline">
+                    <div class="timeline__line"></div>
+
+                    <div class="timeline__item reveal" data-reveal="slide-right">
+                        <div class="timeline__dot"></div>
+                        <div class="timeline__content glass">
+                            <span class="timeline__date">Present</span>
+                            <h3>Computer Teacher Trainer</h3>
+                            <p>Currently expanding expertise in programming, design, and systems while building real-world projects.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline__item reveal" data-reveal="slide-left">
+                        <div class="timeline__dot"></div>
+                        <div class="timeline__content glass">
+                            <span class="timeline__date">Learning Path</span>
+                            <h3>Self-Taught Developer &amp; Designer</h3>
+                            <p>Continuously learning HTML, CSS, JavaScript, Java, Python, SQL, and design tools — driven by curiosity and hands-on building.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline__item reveal" data-reveal="slide-right">
+                        <div class="timeline__dot"></div>
+                        <div class="timeline__content glass">
+                            <span class="timeline__date">Foundation</span>
+                            <h3>Academic Foundation</h3>
+                            <p>Built strong fundamentals in C, C++, computer networking, and hardware — laying the groundwork for a versatile tech career.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== Contact Section ===== -->
+        <section class="section contact" id="contact">
+            <div class="container">
+                <div class="section__head reveal" data-reveal="fade-up">
+                    <span class="section__tag">07 — Contact</span>
+                    <h2 class="section__title">Let's <span class="gradient-text">Connect</span></h2>
+                    <p class="section__subtitle">Have a project in mind? Let's build something amazing together.</p>
+                </div>
+
+                <div class="contact__grid">
+                    <!-- Contact Info -->
+                    <div class="contact__info reveal" data-reveal="slide-right">
+                        <div class="contact__card glass">
+                            <h3>Get in Touch</h3>
+                            <p>Whether you have a question, a project proposal, or just want to say hello — I'd love to hear from you.</p>
+
+                            <a href="mailto:soumodipdey08@gmail.com" class="contact__item magnetic">
+                                <div class="contact__item-icon">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
+                                </div>
+                                <div>
+                                    <span class="contact__item-label">Email</span>
+                                    <span class="contact__item-value">soumodipdey08@gmail.com</span>
+                                </div>
+                            </a>
+
+                            <a href="tel:+91 8918656235" class="contact__item magnetic">
+                                <div class="contact__item-icon">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+                                </div>
+                                <div>
+                                    <span class="contact__item-label">Phone</span>
+                                    <span class="contact__item-value">+91 89186 56235</span>
+                                </div>
+                            </a>
+
+                            <div class="contact__item">
+                                <div class="contact__item-icon">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                                </div>
+                                <div>
+                                    <span class="contact__item-label">Location</span>
+                                    <span class="contact__item-value">Dhaniakhali, Jadupur near Rastola, <br>Hooghly - 712302 , West Bengal</span>
+                                </div>
+                            </div>
+
+                            <div class="contact__socials">
+                                <a href="https://github.com/Devloper-Soumodip" target="_blank" rel="noopener" class="social-icon magnetic" aria-label="GitHub">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.07.78 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                                </a>
+                                <a href="https://linkedin.com/" target="_blank" rel="noopener" class="social-icon magnetic" aria-label="LinkedIn">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+                                </a>
+                                <a href="https://www.instagram.com/soumodip_ofc_/" target="_blank" rel="noopener" class="social-icon magnetic" aria-label="Instagram">
+                                    <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contact Form -->
+                    <!-- Contact Information Saved in soumodip0011@gmail.com -->
+                    <div class="contact__form-wrap reveal" data-reveal="slide-left">
+                        <form action="https://api.web3forms.com/submit" method="POST" class="contact__form glass" id="contactForm" novalidate>
+                            <h3>Send a Message</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <input type="hidden" name="access_key" value="2f736444-f05c-429e-b428-f7b96afb5c09">
+                                    <input type="text" id="name" name="name" required placeholder=" " />
+                                    <label for="name">Your Name</label>
+                                    <span class="form-line"></span>
+                                </div>
+                                <div class="form-group">
+                                    <input type="email" id="email" name="email" required placeholder=" " />
+                                    <label for="email">Your Email</label>
+                                    <span class="form-line"></span>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <input type="text" id="subject" name="subject" required placeholder=" " />
+                                <label for="subject">Subject</label>
+                                <span class="form-line"></span>
+                            </div>
+                            <div class="form-group">
+                                <textarea id="message" name="message" rows="5" required placeholder=" "></textarea>
+                                <label for="message">Your Message</label>
+                                <span class="form-line"></span>
+                            </div>
+                            <button type="submit" class="btn btn--primary btn--block magnetic ripple">
+                                <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                                Send Message
+                            </button>
+                            <p class="form__status" id="formStatus" role="status"></p>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ===== Footer ===== -->
+    <footer class="footer">
+        <div class="container footer__container">
+            <div class="footer__brand">
+                <a href="#hero" class="nav__logo">
+                    <span class="nav__logo-mark">SD</span>
+                    <span class="nav__logo-text">Soumodip Dey</span>
+                </a>
+                <p>Frontend Developer  &amp; Debugger. Building modern digital experiences with passion and precision.</p>
+            </div>
+
+            <div class="footer__links">
+                <h4>Quick Links</h4>
+                <a href="#about">About</a>
+                <a href="#skills">Skills</a>
+                <a href="#projects">Projects</a>
+                <a href="#certificates">Certificates</a>
+                <a href="#services">Services</a>
+                <a href="#contact">Contact</a>
+            </div>
+
+            <div class="footer__social">
+                <h4>Connect</h4>
+                <div class="footer__socials">
+                    <a href="mailto:soumodipdey08@gmail.com" class="social-icon magnetic" aria-label="Email">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 5L2 7"/></svg>
+                    </a>
+                    <a href="https://github.com/Devloper-Soumodip" target="_blank" rel="noopener" class="social-icon magnetic" aria-label="GitHub">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.25 5.68.41.36.78 1.07.78 2.16 0 1.56-.01 2.82-.01 3.2 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5z"/></svg>
+                    </a>
+                    <a href="https://linkedin.com/" target="_blank" rel="noopener" class="social-icon magnetic" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.36V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg>
+                    </a>
+                    <a href="https://www.instagram.com/soumodip_ofc_/" target="_blank" rel="noopener" class="social-icon magnetic" aria-label="Instagram">
+                        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer__bottom">
+            <p>© <span id="year"></span> Soumodip Dey. Crafted with passion &amp; precision.</p>
+        </div>
+    </footer>
+
+    <!-- ===== Back to Top ===== -->
+    <button class="back-to-top" id="backToTop" aria-label="Back to top">
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="18 15 12 9 6 15"/></svg>
+    </button>
+
+    <!-- ===== Project Modal ===== -->
+    <div class="modal" id="projectModal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="modal__overlay" data-close-modal></div>
+        <div class="modal__content glass" id="modalContent">
+            <button class="modal__close" data-close-modal aria-label="Close modal">&times;</button>
+            <div class="modal__body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- ===== Lightbox ===== -->
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-hidden="true">
+        <button class="lightbox__close" id="lightboxClose" aria-label="Close">&times;</button>
+        <button class="lightbox__nav lightbox__prev" id="lightboxPrev" aria-label="Previous">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="lightbox__container">
+            <div class="lightbox__item" id="lightboxItem">
+                <div class="lightbox__placeholder" id="lightboxPlaceholder">
+                    <svg viewBox="0 0 24 24" width="64" height="64" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>
+                    <p id="lightboxCaption">Certificate</p>
+                    <p class="lightbox__hint">Replace with your actual certificate image in assets/certificates/</p>
+                </div>
+            </div>
+        </div>
+        <button class="lightbox__nav lightbox__next" id="lightboxNext" aria-label="Next">
+            <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+        <div class="lightbox__counter" id="lightboxCounter">1 / 5</div>
+    </div>
+
+    <!-- Javascript -->
+    <script src="script.js"></script>
+</body>
+</html>
